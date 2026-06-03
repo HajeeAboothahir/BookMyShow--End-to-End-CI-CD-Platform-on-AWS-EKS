@@ -206,6 +206,49 @@ kubectl get endpoints
 ```
 
 ---
+📊 Monitoring Setup
+Install Monitoring Stack
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+
+helm repo update
+
+helm install monitoring prometheus-community/kube-prometheus-stack
+Prometheus
+
+Verify:
+
+kubectl get pods
+
+Prometheus collects:
+
+Node Metrics
+Pod Metrics
+CPU Usage
+Memory Usage
+Cluster Health
+Grafana
+
+Retrieve Password:
+
+kubectl get secret monitoring-grafana \
+-o jsonpath="{.data.admin-password}" \
+| base64 --decode
+
+Expose Service:
+
+kubectl edit svc monitoring-grafana
+
+Change:
+
+type: ClusterIP
+
+To:
+
+type: LoadBalancer
+
+Access:
+
+http://<Grafana-LoadBalancer-DNS>
 
 # 🔥 Major Challenges & Troubleshooting
 
@@ -294,6 +337,56 @@ and
 for Jenkins user access.
 
 ---
+
+## Issue #6 -Jenkins Workspace Issue
+
+Problem:
+
+deployment.yml not found
+
+Solution:
+
+Moved Kubernetes manifests into Jenkins workspace.
+
+## Issue #7 - Permission Issue
+
+Problem:
+
+Permission denied
+
+Solution:
+
+sudo chown -R jenkins:jenkins /var/lib/jenkins/workspace
+
+## Issue #8 - Service Not Accessible
+
+Problem:
+
+Pods Running but Application Unreachable
+
+Solution:
+
+Changed Kubernetes Service from NodePort to LoadBalancer.
+
+# Issue #9 - EKS Connectivity Issue
+
+Problem:
+
+kubectl timeout
+
+Solution:
+
+Created a clean management instance and reconfigured kubectl.
+
+## Issue #10 – Grafana Access Issue
+
+Problem:
+
+Grafana inaccessible externally
+
+Solution:
+
+Changed Grafana service type to LoadBalancer.
 
 # 🎯 Key Learning Outcomes
 

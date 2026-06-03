@@ -22,27 +22,25 @@ The application is containerized using Docker, automatically built and deployed 
 
 ```text
 Developer
-    │
-    ▼
+↓
 GitHub Repository
-    │
-    ▼
+↓
 Jenkins Pipeline
-    │
-    ├── Source Code Checkout
-    ├── Docker Image Build
-    ├── DockerHub Push
-    └── Ansible Deployment
-    │
-    ▼
+↓
+Docker Build
+↓
+DockerHub Push
+↓
+Ansible Deployment
+↓
 Amazon EKS Cluster
-    │
-    ├── Kubernetes Deployment
-    ├── Kubernetes Service
-    └── Pods
-    │
-    ▼
-Application Access
+↓
+BookMyShow Application
+↓
+Prometheus Monitoring
+↓
+Grafana Dashboards
+
 ```
 
 ---

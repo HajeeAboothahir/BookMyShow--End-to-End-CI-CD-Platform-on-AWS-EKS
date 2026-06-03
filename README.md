@@ -90,7 +90,7 @@ BMS-Capstone-Project
 Jenkins pulls the latest code from GitHub.
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/HajeeAboothahir/BookMyShow--End-to-End-CI-CD-Platform-on-AWS-EKS.git
 ```
 
 ---
